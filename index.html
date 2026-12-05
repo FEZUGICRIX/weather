@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Погода — виджеты по координатам</title>
+    <link rel="stylesheet" href="./styles/main.css">
+</head>
+
+<body class="page">
+    <div class="app">
+        <header class="header">
+            <div class="header__brand">
+                <h1 class="header__title">Погода по координатам</h1>
+                <p class="header__subtitle">
+                    Введите широту и долготу, чтобы добавить виджет с прогнозом, временем и картой
+                </p>
+            </div>
+            <button type="button" class="header__clear-btn" id="clear-all-btn" hidden>
+                Очистить все
+            </button>
+        </header>
+
+        <section class="search-panel" aria-label="Добавление виджета погоды">
+            <form class="weather-form" id="weather-form" novalidate>
+                <div class="weather-form__fields">
+                    <div class="weather-form__group">
+                        <label class="weather-form__label" for="latitude-input">Широта</label>
+                        <input
+                            class="weather-form__input"
+                            id="latitude-input"
+                            name="latitude"
+                            type="text"
+                            inputmode="decimal"
+                            placeholder="Например: 56.8389"
+                            autocomplete="off"
+                            required
+                        >
+                        <span class="weather-form__error" id="latitude-error" aria-live="polite"></span>
+                    </div>
+
+                    <div class="weather-form__group">
+                        <label class="weather-form__label" for="longitude-input">Долгота</label>
+                        <input
+                            class="weather-form__input"
+                            id="longitude-input"
+                            name="longitude"
+                            type="text"
+                            inputmode="decimal"
+                            placeholder="Например: 60.6057"
+                            autocomplete="off"
+                            required
+                        >
+                        <span class="weather-form__error" id="longitude-error" aria-live="polite"></span>
+                    </div>
+                </div>
+
+                <div class="weather-form__actions">
+                    <button type="submit" class="weather-form__submit" id="submit-btn">
+                        Показать погоду
+                    </button>
+                </div>
+
+                <div class="weather-form__status" id="form-status" role="status" aria-live="polite"></div>
+            </form>
+
+            <div class="presets">
+                <span class="presets__label">Быстрый выбор:</span>
+                <button type="button" class="presets__chip" data-lat="56.8389" data-lon="60.6057">Екатеринбург</button>
+                <button type="button" class="presets__chip" data-lat="55.7558" data-lon="37.6173">Москва</button>
+                <button type="button" class="presets__chip" data-lat="51.5074" data-lon="-0.1278">Лондон</button>
+                <button type="button" class="presets__chip" data-lat="35.6762" data-lon="139.6503">Токио</button>
+                <button type="button" class="presets__chip" data-lat="25.2048" data-lon="55.2708">Дубай</button>
+            </div>
+        </section>
+
+        <main class="widgets-section">
+            <div class="widgets-empty" id="widgets-empty">
+                Пока нет ни одного виджета. Введите координаты выше или выберите город из быстрого списка.
+            </div>
+            <div class="widgets-grid" id="widgets-grid"></div>
+        </main>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>
